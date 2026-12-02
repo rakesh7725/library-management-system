@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7fb">
+    <title>Library Desk</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="topbar">
+            <a class="brand" href="/" aria-label="Library Desk home">
+                <span class="brand-mark" aria-hidden="true">L</span>
+                <span>Library<span class="brand-light">Desk</span></span>
+            </a>
+            <span class="connection-label"><span class="status-dot"></span> Library workspace</span>
+        </header>
+
+        <main>
+            <section class="welcome">
+                <div>
+                    <p class="eyebrow">YOUR LIBRARY, IN ONE PLACE</p>
+                    <h1>Good books.<br><span>Well managed.</span></h1>
+                    <p class="welcome-copy">Keep your collection organized and know exactly what is on the shelf.</p>
+                </div>
+                <div class="welcome-decoration" aria-hidden="true">
+                    <span class="book-shape book-one"></span>
+                    <span class="book-shape book-two"></span>
+                    <span class="book-shape book-three"></span>
+                </div>
+            </section>
+
+            <section class="stats-grid" aria-label="Library totals">
+                <article class="stat-card">
+                    <span class="stat-icon total-icon" aria-hidden="true">▤</span>
+                    <div><p>Total books</p><strong id="total-count">—</strong></div>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-icon available-icon" aria-hidden="true">✓</span>
+                    <div><p>Available</p><strong id="available-count">—</strong></div>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-icon issued-icon" aria-hidden="true">↗</span>
+                    <div><p>Issued</p><strong id="issued-count">—</strong></div>
+                </article>
+            </section>
+
+            <section class="collection-panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">YOUR COLLECTION</p>
+                        <h2>Bookshelf</h2>
+                    </div>
+                    <button class="primary-button" id="add-book-button" type="button">
+                        <span aria-hidden="true">＋</span> Add a book
+                    </button>
+                </div>
+
+                <label class="search-box">
+                    <span aria-hidden="true">⌕</span>
+                    <input id="search-input" type="search" placeholder="Search title, author, category or ISBN…" autocomplete="off">
+                    <kbd>/</kbd>
+                </label>
+
+                <div class="message" id="message" role="status" aria-live="polite" hidden></div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>BOOK</th>
+                                <th>CATEGORY</th>
+                                <th>ISBN</th>
+                                <th>STATUS</th>
+                                <th class="actions-heading">ACTIONS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="books-table">
+                            <tr><td class="table-state" colspan="5">Connecting to your library…</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="result-count" id="result-count"></p>
+            </section>
+        </main>
+        <footer>Library Desk <span>·</span> Simple tools for a well-loved collection</footer>
+    </div>
+
+    <dialog class="form-dialog" id="book-dialog">
+        <form id="book-form">
+            <div class="dialog-heading">
+                <div><p class="eyebrow">COLLECTION</p><h2 id="book-dialog-title">Add a book</h2></div>
+                <button class="close-button" type="button" data-close="book-dialog" aria-label="Close">×</button>
+            </div>
+            <label>Book title <input name="title" maxlength="255" required autofocus></label>
+            <label>Author <input name="author" maxlength="255" required></label>
+            <div class="form-row">
+                <label>Category <input name="category" maxlength="100" placeholder="General"></label>
+                <label>ISBN <input name="isbn" maxlength="32" placeholder="Optional"></label>
+            </div>
+            <div class="dialog-actions">
+                <button class="secondary-button" type="button" data-close="book-dialog">Cancel</button>
+                <button class="primary-button" type="submit">Save book</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog class="form-dialog" id="issue-dialog">
+        <form id="issue-form">
+            <div class="dialog-heading">
+                <div><p class="eyebrow">CHECK OUT</p><h2>Issue this book</h2></div>
+                <button class="close-button" type="button" data-close="issue-dialog" aria-label="Close">×</button>
+            </div>
+            <p class="dialog-copy" id="issue-book-title"></p>
+            <label>Borrower name <input name="borrower" maxlength="255" required autofocus></label>
+            <div class="dialog-actions">
+                <button class="secondary-button" type="button" data-close="issue-dialog">Cancel</button>
+                <button class="primary-button" type="submit">Issue book</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body>
+</html>
